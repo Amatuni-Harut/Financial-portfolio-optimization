@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте — AssetAlpha</title>
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark');})()</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <style>
+    .about-section { margin-bottom: 32px; }
+    .about-section:last-child { margin-bottom: 0; }
+    .about-section-title {
+        font-size: 16px; font-weight: 700;
+        color: var(--accent, #a1a364);
+        margin-bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .about-text {
+        font-size: 14px; color: var(--text-muted, #aaa);
+        line-height: 1.75; margin: 0 0 10px;
+    }
+    .about-text strong { color: var(--text, #fff); }
+
+    /* Algorithm cards */
+    .algo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+    }
+    .algo-card {
+        background: rgba(255,255,255,0.03);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        transition: border-color .18s;
+    }
+    .algo-card:hover { border-color: var(--accent, #a1a364); }
+    .algo-name { font-size: 14px; font-weight: 700; color: var(--text, #fff); margin-bottom: 4px; }
+    .algo-formula {
+        font-family: 'Courier New', monospace;
+        font-size: 12px; color: #e2c97e;
+        background: rgba(0,0,0,0.25);
+        border-radius: 6px; padding: 6px 10px;
+        margin: 6px 0; white-space: pre-wrap;
+    }
+    .algo-desc { font-size: 12px; color: var(--text-muted, #888); line-height: 1.55; }
+
+    /* Tech stack */
+    .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+    }
+    .stack-card {
+        display: flex; align-items: center; gap: 12px;
+        background: rgba(255,255,255,0.03);
+        border: 1.5px solid var(--border);
+        border-radius: 10px; padding: 12px 14px;
+    }
+    .stack-icon { font-size: 22px; }
+    .stack-name { font-size: 14px; font-weight: 700; color: var(--text, #fff); }
+    .stack-role { font-size: 11px; color: var(--text-muted, #888); }
+
+    /* Version badge */
+    .version-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(161,163,100,0.15);
+        border: 1px solid rgba(161,163,100,0.3);
+        border-radius: 8px; padding: 6px 14px;
+        font-size: 13px; font-weight: 700;
+        color: var(--accent, #a1a364);
+    }
+
+    /* Data sources */
+    .source-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0; border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+    .source-row:last-child { border-bottom: none; }
+    .source-name { font-weight: 700; color: var(--text, #fff); min-width: 120px; }
+    .source-desc { color: var(--text-muted, #888); }
+    </style>
+</head>
+<body>
+
+<button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню">
+    <div class="hamburger"><span></span><span></span><span></span></div>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">AA</div>
+            <span class="logo-text">AssetAlpha</span>
+        </div>
+        <nav class="nav-section">
+            <div class="nav-label">Главное</div>
+            <a href="index.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span>Портфель</span>
+            </a>
+            <a href="markets.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                <span>Скринер рынка</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span data-i18n="nav.history">История</span>
+            </a>
+        </nav>
+        <nav class="nav-section">
+            <div class="nav-label" data-i18n="nav.reference">Справочник</div>
+            <a href="glossary.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                </svg>
+                <span data-i18n="nav.glossary">Словарь</span>
+            </a>
+            <a href="about.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span data-i18n="nav.about">О проекте</span>
+            </a>
+        </nav>
+        <nav class="nav-section">
+            <div class="nav-label">Аккаунт</div>
+            <a href="settings.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.6 9a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9"/>
+                </svg>
+                <span>Настройки</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <div class="theme-toggle-label">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    </svg>
+                    <span>Тема</span>
+                </div>
+                <div class="theme-switch" id="themeSwitch"></div>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='login.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Выход</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="card animate-in">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                    <div>
+                        <h1 style="font-size:24px;font-weight:700;margin:0 0 6px;">ℹ️ <span data-i18n="about.title">О проекте</span></h1>
+                        <p style="font-size:14px;color:var(--text-muted);margin:0;">
+                            <span data-i18n="about.subtitle">AssetAlpha — платформа для количественного анализа и оптимизации инвестиционного портфеля</span>
+                        </p>
+                    </div>
+                    <span class="version-badge" id="versionBadge" data-i18n="about.version">⏳ версия...</span>
+                </div>
+            </div>
+
+            <!-- Описание -->
+            <div class="card animate-in" style="animation-delay:.05s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.whatTitle">🎯 Что такое AssetAlpha</div>
+                    <p class="about-text">
+                        <strong>AssetAlpha</strong> — <span data-i18n="about.desc1">веб-терминал для построения и оптимизации инвестиционного портфеля на основе математических моделей. Система загружает исторические данные котировок, рассчитывает ковариационные матрицы и применяет численные методы оптимизации для поиска наилучшего распределения активов.</span>
+                    </p>
+                    <p class="about-text">
+                        <span data-i18n="about.desc2">В отличие от большинства финансовых приложений, AssetAlpha показывает <strong>реальную математику</strong> — не просто «диверсифицируй портфель», а конкретные веса, Sharpe Ratio, CVaR и другие метрики, на которых строятся решения профессиональных управляющих.</span>
+                    </p>
+                </div>
+            </div>
+
+            <!-- Алгоритмы -->
+            <div class="card animate-in" style="animation-delay:.1s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.algoTitle">⚙️ Алгоритмы оптимизации</div>
+                    <div class="algo-grid">
+                        <div class="algo-card">
+                            <div class="algo-name">Max Sharpe Ratio</div>
+                            <div class="algo-formula">max (μᵀw − rf) / √(wᵀΣw)</div>
+                            <div class="algo-desc" data-i18n="about.algoMaxSharpe">Классический подход Марковица. Максимизирует отношение избыточной доходности к волатильности. Решается через SLSQP.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">Min Volatility</div>
+                            <div class="algo-formula">min  wᵀΣw</div>
+                            <div class="algo-desc" data-i18n="about.algoMinVol">Минимизирует дисперсию портфеля. Аналитическое решение через обратную ковариационную матрицу. Идеален для консервативных стратегий.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">Risk Parity</div>
+                            <div class="algo-formula">wᵢ·(Σw)ᵢ = σ²_port/n</div>
+                            <div class="algo-desc" data-i18n="about.algoRiskParity">Выравнивает вклад каждого актива в общий риск портфеля. Активы с низкой волатильностью получают больший вес.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">Min CVaR</div>
+                            <div class="algo-formula">min E[L | L ≥ VaR₉₅]</div>
+                            <div class="algo-desc" data-i18n="about.algoMinCvar">Минимизирует средний убыток в худших 5% сценариев. Защита от хвостовых рисков — важно в кризисные периоды.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">Monte Carlo</div>
+                            <div class="algo-formula">w ~ Dirichlet, N=10 000</div>
+                            <div class="algo-desc" data-i18n="about.algoMonteCarlo">Генерирует 10 000 случайных портфелей и выбирает лучший по Sharpe. Строит эффективную границу. Seed=42 для воспроизводимости.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">Equal Weight</div>
+                            <div class="algo-formula">wᵢ = 1/n</div>
+                            <div class="algo-desc" data-i18n="about.algoEqualWeight">Наивная стратегия — поровну между всеми активами. Используется как бенчмарк для сравнения с оптимальными методами.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Источники данных -->
+            <div class="card animate-in" style="animation-delay:.15s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.sourcesTitle">📡 Источники данных</div>
+                    <div class="source-row">
+                        <span class="source-name">yfinance</span>
+                        <span class="source-desc" data-i18n="about.srcYfinance">Исторические котировки акций (Yahoo Finance). Основной источник для загрузки и обновления цен.</span>
+                    </div>
+                    <div class="source-row">
+                        <span class="source-name">PostgreSQL</span>
+                        <span class="source-desc" data-i18n="about.srcPostgres">Локальная БД — кэш исторических цен для быстрого запуска оптимизации без повторных запросов к API.</span>
+                    </div>
+                    <div class="source-row">
+                        <span class="source-name">In-memory cache</span>
+                        <span class="source-desc" data-i18n="about.srcCache">Thread-safe кэш с TTL 4 часа. Позволяет обслуживать одновременные запросы без нагрузки на БД.</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Стек -->
+            <div class="card animate-in" style="animation-delay:.2s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.stackTitle">🛠 Технологический стек</div>
+                    <div class="stack-grid">
+                        <div class="stack-card">
+                            <span class="stack-icon">⚡</span>
+                            <div><div class="stack-name">FastAPI</div><div class="stack-role" data-i18n="about.stackFastapi">Backend API + async</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🐘</span>
+                            <div><div class="stack-name">PostgreSQL</div><div class="stack-role" data-i18n="about.stackPostgres">Хранение данных</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🔬</span>
+                            <div><div class="stack-name">SciPy / NumPy</div><div class="stack-role" data-i18n="about.stackScipy">Математическая оптимизация</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🐼</span>
+                            <div><div class="stack-name">pandas</div><div class="stack-role" data-i18n="about.stackPandas">Обработка временных рядов</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">📊</span>
+                            <div><div class="stack-name">Chart.js</div><div class="stack-role" data-i18n="about.stackChartjs">Визуализация данных</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🔑</span>
+                            <div><div class="stack-name">JWT + bcrypt</div><div class="stack-role" data-i18n="about.stackJwt">Аутентификация</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🐋</span>
+                            <div><div class="stack-name">Docker</div><div class="stack-role" data-i18n="about.stackDocker">Контейнеризация</div></div>
+                        </div>
+                        <div class="stack-card">
+                            <span class="stack-icon">🗄</span>
+                            <div><div class="stack-name">Alembic</div><div class="stack-role" data-i18n="about.stackAlembic">Миграции БД</div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="js/translations.js?v=1773652848"></script>
+<script src="js/appState.js?v=1773652848"></script>
+<script src="js/api.js?v=1773652848"></script>
+<script src="js/ui.js?v=1773652848"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // Загружаем версию с бэкенда
+    try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        const el = document.getElementById('versionBadge');
+        if (el && d.version) el.textContent = `v${d.version}`;
+    } catch(e) {
+        const el = document.getElementById('versionBadge');
+        if (el) el.textContent = 'v2.0.0';
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+name: AssetAlpha Nightly
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # каждый день в 03:00 UTC
+  workflow_dispatch:        # ручной запуск
+
+env:
+  PYTHON_VERSION: "3.12"
+  SECRET_KEY: "nightly-test-secret-key-min32charsXXXX"
+  DB_URL: ""
+
+jobs:
+
+  full-suite:
+    name: 🌙 Full Test Suite (including slow)
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt pytest pytest-asyncio httpx bcrypt pytest-cov
+
+      - name: Run ALL tests
+        run: |
+          python -m pytest tests/ \
+            -v \
+            --tb=long \
+            --cov=app \
+            --cov-report=term-missing \
+            -p no:warnings
+        timeout-minutes: 20
+
+      - name: Notify on failure
+        if: failure()
+        run: echo "::error::Nightly tests failed — check the logs"

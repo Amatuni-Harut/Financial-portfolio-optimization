@@ -1,0 +1,62 @@
+name: AssetAlpha Deploy
+
+on:
+  push:
+    tags:
+      - "v*.*.*"        # только при тегах вида v2.0.0
+
+jobs:
+
+  deploy:
+    name: 🚀 Deploy to Production
+    runs-on: ubuntu-latest
+    environment: production
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract version from tag
+        id: version
+        run: echo "VERSION=${GITHUB_REF_NAME}" >> $GITHUB_OUTPUT
+
+      - name: Build Docker image
+        run: |
+          docker build \
+            -t assetalpha:${{ steps.version.outputs.VERSION }} \
+            -t assetalpha:latest \
+            .
+
+      # ── Пример: деплой через SSH на VPS ─────────────────────────────────────
+      # Раскомментируйте и настройте секреты в GitHub → Settings → Secrets:
+      #   DEPLOY_HOST, DEPLOY_USER, DEPLOY_KEY
+
+      # - name: Deploy via SSH
+      #   uses: appleboy/ssh-action@v1
+      #   with:
+      #     host:     ${{ secrets.DEPLOY_HOST }}
+      #     username: ${{ secrets.DEPLOY_USER }}
+      #     key:      ${{ secrets.DEPLOY_KEY }}
+      #     script: |
+      #       cd /opt/assetalpha
+      #       git pull
+      #       docker compose pull
+      #       docker compose up -d --build
+      #       docker compose exec app alembic upgrade head
+      #       echo "✅ Deployed ${{ steps.version.outputs.VERSION }}"
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.VERSION }}
+          name: "AssetAlpha ${{ steps.version.outputs.VERSION }}"
+          body: |
+            ## AssetAlpha ${{ steps.version.outputs.VERSION }}
+
+            ### Установка
+            ```bash
+            git pull
+            alembic upgrade head
+            python -m uvicorn main:app --host 0.0.0.0 --port 8000
+            ```
+          draft: false
+          prerelease: false
