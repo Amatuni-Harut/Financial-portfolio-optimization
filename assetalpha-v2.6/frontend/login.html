@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AssetAlpha — Вход</title>
+<script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark');})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.login-top-controls{position:absolute;top:20px;right:20px;display:flex;align-items:center;gap:8px;z-index:10;}
+.lang-switcher{display:flex;gap:4px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:4px;}
+.lang-btn{background:transparent;border:none;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:600;color:var(--text-muted);cursor:pointer;transition:all .15s;font-family:inherit;letter-spacing:.03em;}
+.lang-btn:hover{color:var(--text-primary);background:var(--bg-card-hover);}
+.lang-btn.active{background:var(--accent-gradient);color:#fff;}
+.theme-toggle-btn{position:static;}
+[data-theme="dark"] .icon-sun{display:none;}
+[data-theme="dark"] .icon-moon{display:block;}
+[data-theme="light"] .icon-sun{display:block;}
+[data-theme="light"] .icon-moon{display:none;}
+.field-group{margin-bottom:14px;}
+.field-label{display:block;font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:6px;}
+.field-input{width:100%;padding:10px 14px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:14px;font-family:inherit;outline:none;box-sizing:border-box;transition:border-color .15s;}
+.field-input:focus{border-color:var(--accent);}
+.field-input::placeholder{color:var(--text-muted);}
+.btn-main{width:100%;padding:11px;border-radius:8px;border:none;background:var(--accent-gradient);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .15s;font-family:inherit;}
+.btn-main:hover{opacity:.88;transform:translateY(-1px);}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none;}
+.btn-ghost{width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--text-muted);font-size:13px;font-weight:500;cursor:pointer;transition:all .15s;font-family:inherit;}
+.btn-ghost:hover{background:var(--bg-card-hover);color:var(--text-primary);border-color:var(--accent-dark);}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:12px;margin:14px 0;text-transform:uppercase;letter-spacing:.06em;}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border);}
+.auth-form-inner{width:100%;max-width:340px;}
+.auth-error{color:var(--negative,#f87171);font-size:12px;margin:8px 0;min-height:18px;text-align:center;}
+.welcome-msg{font-size:16px;font-weight:600;color:var(--text-primary);text-align:center;margin-bottom:20px;}
+.level-btns{display:flex;gap:10px;margin-top:14px;}
+.level-btns button{flex:1;}
+.switch-account-btn{display:block;margin-top:20px;width:100%;background:transparent;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;text-align:center;font-family:inherit;transition:color .15s;}
+.switch-account-btn:hover{color:var(--text-primary);}
+</style>
+</head>
+<body class="auth-page">
+
+<div class="auth-branding">
+    <div class="branding-content">
+        <div class="branding-logo">AA</div>
+        <h1 class="branding-title">AssetAlpha</h1>
+        <p class="branding-subtitle" data-i18n="about.headingDesc">Аналитическая платформа для оптимизации инвестиционных портфелей.</p>
+        <div class="instr-block">
+            <div class="instr-mode">
+                <div class="mode-badge mode-badge--beg" data-i18n="instr.beginner">Режим новичка</div>
+                <div class="instr-sec" data-i18n="instr.start">С чего начать</div>
+                <div class="instr-steps">
+                    <div class="instr-step"><span class="step-num step-num--beg">1</span><span><strong data-i18n="instr.step1b.title">Добавьте активы</strong> — <span data-i18n="instr.step1b.desc">введите тикеры и укажите количество</span></span></div>
+                    <div class="instr-step"><span class="step-num step-num--beg">2</span><span><strong data-i18n="instr.step2b.title">Укажите бюджет</strong> — <span data-i18n="instr.step2b.desc">общую сумму для инвестирования</span></span></div>
+                    <div class="instr-step"><span class="step-num step-num--beg">3</span><span><strong data-i18n="instr.step3b.title">Запустите расчёт</strong> — <span data-i18n="instr.step3b.desc">система подберёт идеальное соотношение</span></span></div>
+                </div>
+                <div class="instr-sec" data-i18n="instr.youGet">Что вы получите</div>
+                <div class="instr-results">
+                    <div class="instr-result"><span class="result-bul result-bul--beg">✦</span><span><strong data-i18n="instr.get1b.title">Готовый план</strong> — <span data-i18n="instr.get1b.desc">сколько акций докупить или продать</span></span></div>
+                    <div class="instr-result"><span class="result-bul result-bul--beg">✦</span><span><strong data-i18n="instr.get2b.title">Наглядный график</strong> — <span data-i18n="instr.get2b.desc">круговая диаграмма портфеля</span></span></div>
+                    <div class="instr-result"><span class="result-bul result-bul--beg">✦</span><span><strong data-i18n="instr.get3b.title">Оценка результата</strong> — <span data-i18n="instr.get3b.desc">объяснение стратегии и оценка рисков</span></span></div>
+                </div>
+            </div>
+            <div class="instr-divider"></div>
+            <div class="instr-mode">
+                <div class="mode-badge mode-badge--pro" data-i18n="instr.pro">Режим профессионала</div>
+                <div class="instr-sec" data-i18n="instr.start">С чего начать</div>
+                <div class="instr-steps">
+                    <div class="instr-step"><span class="step-num step-num--pro">1</span><span><strong data-i18n="instr.step1p.title">Настройте модель</strong> — <span data-i18n="instr.step1p.desc">выберите алгоритм, ставку и горизонт</span></span></div>
+                    <div class="instr-step"><span class="step-num step-num--pro">2</span><span><strong data-i18n="instr.step2p.title">Установите ограничения</strong> — <span data-i18n="instr.step2p.desc">задайте лимиты Min/Max Weight</span></span></div>
+                    <div class="instr-step"><span class="step-num step-num--pro">3</span><span><strong data-i18n="instr.step3p.title">Запустите оптимизацию</strong> — <span data-i18n="instr.step3p.desc">расчёт матрицы ковариаций и поиск весов</span></span></div>
+                </div>
+                <div class="instr-sec" data-i18n="instr.youGet">Что вы получите</div>
+                <div class="instr-results">
+                    <div class="instr-result"><span class="result-bul result-bul--pro">✦</span><span><strong data-i18n="instr.get1p.title">Эффективная граница</strong> — <span data-i18n="instr.get1p.desc">интерактивный график риск/доходность</span></span></div>
+                    <div class="instr-result"><span class="result-bul result-bul--pro">✦</span><span><strong data-i18n="instr.get2p.title">Глубокие метрики</strong> — <span data-i18n="instr.get2p.desc">Sharpe, волатильность, CVaR, матрица ковариаций</span></span></div>
+                    <div class="instr-result"><span class="result-bul result-bul--pro">✦</span><span><strong data-i18n="instr.get3p.title">История и сравнение</strong> — <span data-i18n="instr.get3p.desc">сравнение с прошлыми оптимизациями</span></span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="auth-form-container">
+    <div class="login-top-controls">
+        <div class="lang-switcher" id="loginLangSwitcher">
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="hy">ՀՅ</button>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+            </svg>
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="5"/>
+                <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                <line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+            </svg>
+        </button>
+    </div>
+
+    <div id="step-auth" class="auth-form-inner">
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login" data-i18n="login.signIn">Войти</button>
+            <button class="auth-tab" data-tab="register" data-i18n="login.register">Регистрация</button>
+        </div>
+        <div class="auth-section active" id="tab-login">
+            <div class="field-group">
+                <label class="field-label" for="loginUsername" data-i18n="login.username">Логин</label>
+                <input class="field-input" type="text" id="loginUsername" data-i18n-placeholder="login.usernamePlaceholder" placeholder="username" autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="loginPassword" data-i18n="login.password">Пароль</label>
+                <input class="field-input" type="password" id="loginPassword" data-i18n-placeholder="login.passwordPlaceholder" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <div class="auth-error" id="loginError"></div>
+            <button class="btn-main" id="loginBtn" data-i18n="login.signIn">Войти</button>
+            <div class="auth-divider"><span data-i18n="login.or">или</span></div>
+            <button class="btn-ghost" id="guestLink" data-i18n="login.guestBtn">Войти без аккаунта →</button>
+        </div>
+        <div class="auth-section" id="tab-register">
+            <div class="field-group">
+                <label class="field-label" for="regUsername" data-i18n="login.username">Логин</label>
+                <input class="field-input" type="text" id="regUsername" data-i18n-placeholder="login.usernamePlaceholder" placeholder="username" autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="regEmail" data-i18n="login.emailOptional">Email (необязательно)</label>
+                <input class="field-input" type="email" id="regEmail" data-i18n-placeholder="login.emailPlaceholder" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="regPassword" data-i18n="login.passMin6">Пароль (мин. 6 символов)</label>
+                <input class="field-input" type="password" id="regPassword" data-i18n-placeholder="login.passwordPlaceholder" placeholder="••••••••" autocomplete="new-password">
+            </div>
+            <div class="auth-error" id="regError"></div>
+            <button class="btn-main" id="regBtn" data-i18n="login.createAccount">Создать аккаунт</button>
+        </div>
+    </div>
+
+    <div id="step-level" class="auth-form-inner" style="display:none;">
+        <div class="welcome-msg" id="welcomeMsg"></div>
+        <div class="knowledge-block">
+            <h3 data-i18n="login.chooseLevel">Выберите уровень знаний</h3>
+            <p class="knowledge-subtitle" data-i18n="login.levelHint">Это поможет настроить интерфейс под вас</p>
+            <div class="level-btns">
+                <button id="beginnerBtn" class="btn-ghost" data-i18n="login.beginner">Новичок</button>
+                <button id="proBtn" class="btn-main" data-i18n="login.professional">Профессионал</button>
+            </div>
+            <div id="bootstrapStatus" class="bootstrap-status" style="display:none;"></div>
+        </div>
+        <button id="switchAccountBtn" class="switch-account-btn" data-i18n="login.switchAccount">← Выйти / сменить аккаунт</button>
+    </div>
+
+</div>
+
+<script>
+document.getElementById('themeToggle').addEventListener('click', function() {
+    var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('theme', next);
+});
+document.querySelectorAll('.auth-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+        document.querySelectorAll('.auth-tab').forEach(function(t){t.classList.remove('active');});
+        document.querySelectorAll('.auth-section').forEach(function(s){s.classList.remove('active');});
+        tab.classList.add('active');
+        var target = document.getElementById('tab-' + tab.dataset.tab);
+        if (target) target.classList.add('active');
+    });
+});
+(function() {
+    var saved = localStorage.getItem('aa_lang') || 'ru';
+    function setActive(lang) {
+        document.querySelectorAll('.lang-btn').forEach(function(b){b.classList.toggle('active', b.dataset.lang===lang);});
+    }
+    setActive(saved);
+    document.querySelectorAll('.lang-btn').forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            var lang = btn.dataset.lang;
+            localStorage.setItem('aa_lang', lang);
+            setActive(lang);
+            if (typeof applyTranslations === 'function') applyTranslations(lang);
+        });
+    });
+})();
+</script>
+
+<script src="js/translations.js"></script>
+<script src="js/appState.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>
