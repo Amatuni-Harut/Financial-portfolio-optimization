@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AssetAlpha — Вход</title>
+<script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark');})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body.auth-page{display:flex;min-height:100vh;background:var(--bg-primary);font-family:'Instrument Sans',sans-serif;overflow:hidden}
+.auth-branding{flex:1;display:flex;flex-direction:column;justify-content:center;padding:60px 56px;position:relative;overflow:hidden;background:var(--bg-secondary);border-right:1px solid var(--border)}
+.auth-branding::before{content:'';position:absolute;top:-120px;left:-80px;width:500px;height:500px;background:radial-gradient(circle,var(--accent-glow) 0%,transparent 70%);pointer-events:none}
+.branding-content{position:relative;z-index:1;max-width:520px}
+.branding-logo-row{display:flex;align-items:center;gap:14px;margin-bottom:40px}
+.branding-badge{width:44px;height:44px;border-radius:12px;background:var(--accent-gradient);display:flex;align-items:center;justify-content:center;font-family:'DM Mono',monospace;font-weight:600;font-size:16px;color:#fff;box-shadow:0 4px 16px var(--accent-glow);flex-shrink:0}
+.branding-name{font-size:22px;font-weight:700;color:var(--text-primary);letter-spacing:-.02em}
+.branding-version{font-family:'DM Mono',monospace;font-size:11px;color:var(--text-muted);margin-top:2px}
+.branding-headline{font-size:32px;font-weight:700;color:var(--text-primary);line-height:1.2;letter-spacing:-.03em;margin-bottom:14px}
+.branding-headline span{background:var(--accent-gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.branding-desc{font-size:15px;color:var(--text-secondary);line-height:1.6;margin-bottom:40px}
+.mode-cards{display:flex;flex-direction:column;gap:12px}
+.mode-card{background:var(--bg-card);border:1px solid var(--border);border-radius:14px;padding:18px 20px;transition:border-color .2s}
+.mode-card:hover{border-color:var(--accent-dark)}
+.mode-card-header{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.mode-pill{padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.mode-pill--beg{background:rgba(91,158,114,.18);color:#5B9E72;border:1px solid rgba(91,158,114,.3)}
+.mode-pill--pro{background:rgba(196,154,82,.15);color:var(--accent-light);border:1px solid rgba(196,154,82,.3)}
+.mode-card-title{font-size:14px;font-weight:600;color:var(--text-primary)}
+.mode-step{display:flex;align-items:flex-start;gap:8px;font-size:13px;color:var(--text-secondary);line-height:1.4;margin-bottom:5px}
+.step-dot{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px}
+.step-dot--beg{background:rgba(91,158,114,.2);color:#5B9E72}
+.step-dot--pro{background:rgba(196,154,82,.2);color:var(--accent)}
+.auth-form-container{width:420px;flex-shrink:0;display:flex;flex-direction:column;justify-content:center;padding:48px 44px;position:relative;background:var(--bg-primary)}
+.login-top-controls{position:absolute;top:20px;right:20px;display:flex;flex-direction:row;align-items:center;gap:10px;z-index:10}
+.lang-switcher{display:flex;gap:2px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:3px}
+.lang-btn{background:transparent;border:none;border-radius:7px;padding:4px 9px;font-size:11px;font-weight:700;color:var(--text-muted);cursor:pointer;transition:all .15s;font-family:inherit;letter-spacing:.04em}
+.lang-btn:hover{color:var(--text-primary)}
+.lang-btn.active{background:var(--accent-gradient);color:#fff;box-shadow:0 2px 6px var(--accent-glow)}
+.theme-toggle-btn{width:34px;height:34px;border-radius:9px;background:var(--bg-card);border:1px solid var(--border);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--text-muted);transition:all .15s;padding:0;flex-shrink:0;line-height:1}
+.theme-toggle-btn:hover{color:var(--text-primary);border-color:var(--accent-dark)}
+[data-theme="dark"] .icon-sun{display:none}
+[data-theme="dark"] .icon-moon{display:block}
+[data-theme="light"] .icon-sun{display:block}
+[data-theme="light"] .icon-moon{display:none}
+.form-title{font-size:24px;font-weight:700;color:var(--text-primary);letter-spacing:-.025em;margin-bottom:6px}
+.form-subtitle{font-size:14px;color:var(--text-muted);margin-bottom:28px}
+.auth-tabs{display:flex;background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:3px;margin-bottom:22px;gap:2px}
+.auth-tab{flex:1;padding:9px 14px;border:none;border-radius:9px;background:transparent;color:var(--text-muted);font-size:13px;font-weight:600;cursor:pointer;transition:all .18s;font-family:inherit}
+.auth-tab:hover{color:var(--text-primary)}
+.auth-tab.active{background:var(--bg-primary);color:var(--text-primary);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+.auth-section{display:none}
+.auth-section.active{display:block}
+.field-group{margin-bottom:14px}
+.field-label{display:block;font-size:11px;font-weight:700;color:var(--text-muted);margin-bottom:6px;letter-spacing:.05em;text-transform:uppercase}
+.field-input{width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--border);background:var(--bg-card);color:var(--text-primary);font-size:14px;font-family:inherit;outline:none;transition:border-color .18s,box-shadow .18s}
+.field-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.field-input::placeholder{color:var(--text-muted);opacity:.6}
+.auth-error{color:var(--negative,#f87171);font-size:12px;margin:0 0 12px;min-height:18px;text-align:center}
+.btn-main{width:100%;padding:12px 16px;border-radius:10px;border:none;background:var(--accent-gradient);color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s,transform .15s,box-shadow .15s;font-family:inherit;box-shadow:0 4px 14px var(--accent-glow)}
+.btn-main:hover{opacity:.9;transform:translateY(-1px);box-shadow:0 6px 18px var(--accent-glow)}
+.btn-main:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn-ghost{width:100%;padding:11px 16px;border-radius:10px;border:1.5px solid var(--border);background:transparent;color:var(--text-secondary);font-size:13px;font-weight:500;cursor:pointer;transition:all .18s;font-family:inherit}
+.btn-ghost:hover{background:var(--bg-card);color:var(--text-primary);border-color:var(--accent-dark)}
+.auth-divider{display:flex;align-items:center;gap:10px;color:var(--text-muted);font-size:11px;margin:14px 0;text-transform:uppercase;letter-spacing:.06em}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.auth-form-inner{width:100%}
+.welcome-msg{font-size:20px;font-weight:700;color:var(--text-primary);text-align:center;margin-bottom:6px}
+.welcome-sub{font-size:13px;color:var(--text-muted);text-align:center;margin-bottom:24px}
+.level-cards{display:flex;flex-direction:column;gap:10px;margin-bottom:18px}
+.level-card{padding:16px 18px;border-radius:12px;border:1.5px solid var(--border);background:var(--bg-card);cursor:pointer;transition:all .18s;text-align:left;font-family:inherit;width:100%}
+.level-card:hover{border-color:var(--accent-dark);background:var(--bg-card-hover)}
+.level-card.selected{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
+.level-card-title{font-size:14px;font-weight:600;color:var(--text-primary);margin-bottom:3px}
+.level-card-desc{font-size:12px;color:var(--text-muted)}
+.switch-account-btn{display:block;width:100%;background:transparent;border:none;color:var(--text-muted);font-size:12px;cursor:pointer;text-align:center;font-family:inherit;transition:color .15s;padding:8px}
+.switch-account-btn:hover{color:var(--text-primary)}
+.bootstrap-status{margin-top:12px;font-size:13px;color:var(--text-muted);text-align:center}
+.knowledge-block{margin-bottom:0}
+.knowledge-subtitle{font-size:13px;color:var(--text-muted);margin-bottom:16px;text-align:center}
+@media(max-width:860px){.auth-branding{display:none}body.auth-page{justify-content:center}.auth-form-container{width:100%;max-width:420px;padding:60px 28px 40px}}
+@media(max-width:440px){.auth-form-container{padding:56px 20px 32px}.form-title{font-size:20px}}
+</style>
+</head>
+<body class="auth-page">
+
+<div class="auth-branding">
+    <div class="branding-content">
+        <div class="branding-logo-row">
+            <div class="branding-badge">AA</div>
+            <div>
+                <div class="branding-name">AssetAlpha</div>
+                <div class="branding-version">v3.0 · Portfolio Optimizer</div>
+            </div>
+        </div>
+        <h1 class="branding-headline">
+            <span data-i18n="about.heading">Оптимизируйте</span><br>
+            ваш портфель
+        </h1>
+        <p class="branding-desc" data-i18n="about.headingDesc">Аналитическая платформа для оптимизации инвестиционных портфелей.</p>
+        <div class="mode-cards">
+            <div class="mode-card">
+                <div class="mode-card-header">
+                    <span class="mode-pill mode-pill--beg" data-i18n="instr.beginner">Режим новичка</span>
+                    <span class="mode-card-title" data-i18n="instr.start">С чего начать</span>
+                </div>
+                <div class="mode-step"><div class="step-dot step-dot--beg">1</div><span><strong data-i18n="instr.step1b.title">Добавьте активы</strong> — <span data-i18n="instr.step1b.desc">введите тикеры и укажите количество</span></span></div>
+                <div class="mode-step"><div class="step-dot step-dot--beg">2</div><span><strong data-i18n="instr.step2b.title">Укажите бюджет</strong> — <span data-i18n="instr.step2b.desc">общую сумму для инвестирования</span></span></div>
+                <div class="mode-step"><div class="step-dot step-dot--beg">3</div><span><strong data-i18n="instr.step3b.title">Запустите расчёт</strong> — <span data-i18n="instr.step3b.desc">система подберёт идеальное соотношение</span></span></div>
+            </div>
+            <div class="mode-card">
+                <div class="mode-card-header">
+                    <span class="mode-pill mode-pill--pro" data-i18n="instr.pro">Профессионал</span>
+                    <span class="mode-card-title" data-i18n="instr.youGet">Что вы получите</span>
+                </div>
+                <div class="mode-step"><div class="step-dot step-dot--pro">✦</div><span><strong data-i18n="instr.get1p.title">Эффективная граница</strong> — <span data-i18n="instr.get1p.desc">интерактивный график риск/доходность</span></span></div>
+                <div class="mode-step"><div class="step-dot step-dot--pro">✦</div><span><strong data-i18n="instr.get2p.title">Глубокие метрики</strong> — <span data-i18n="instr.get2p.desc">Sharpe, CVaR, матрица ковариаций</span></span></div>
+                <div class="mode-step"><div class="step-dot step-dot--pro">✦</div><span><strong data-i18n="instr.get3p.title">История и сравнение</strong> — <span data-i18n="instr.get3p.desc">сравнение с прошлыми оптимизациями</span></span></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="auth-form-container">
+    <div class="login-top-controls">
+        <div class="lang-switcher" id="loginLangSwitcher">
+            <button class="lang-btn" data-lang="ru">RU</button>
+            <button class="lang-btn" data-lang="en">EN</button>
+            <button class="lang-btn" data-lang="hy">ՀՅ</button>
+        </div>
+        <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle theme">
+            <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        </button>
+    </div>
+
+    <div id="step-auth" class="auth-form-inner">
+        <div class="form-title" data-i18n="login.welcomeTitle">Добро пожаловать</div>
+        <div class="form-subtitle" data-i18n="login.enterCreds">Введите логин и пароль</div>
+        <div class="auth-tabs">
+            <button class="auth-tab active" data-tab="login" data-i18n="login.signIn">Войти</button>
+            <button class="auth-tab" data-tab="register" data-i18n="login.register">Регистрация</button>
+        </div>
+        <div class="auth-section active" id="tab-login">
+            <div class="field-group">
+                <label class="field-label" for="loginUsername" data-i18n="login.username">Логин</label>
+                <input class="field-input" type="text" id="loginUsername" data-i18n-placeholder="login.usernamePlaceholder" placeholder="username" autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="loginPassword" data-i18n="login.password">Пароль</label>
+                <input class="field-input" type="password" id="loginPassword" data-i18n-placeholder="login.passwordPlaceholder" placeholder="••••••••" autocomplete="current-password">
+            </div>
+            <div class="auth-error" id="loginError"></div>
+            <button class="btn-main" id="loginBtn" data-i18n="login.signIn">Войти</button>
+            <div class="auth-divider"><span data-i18n="login.or">или</span></div>
+            <button class="btn-ghost" id="guestLink" data-i18n="login.guestBtn">Войти без аккаунта →</button>
+        </div>
+        <div class="auth-section" id="tab-register">
+            <div class="field-group">
+                <label class="field-label" for="regUsername" data-i18n="login.username">Логин</label>
+                <input class="field-input" type="text" id="regUsername" data-i18n-placeholder="login.usernamePlaceholder" placeholder="username" autocomplete="username">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="regEmail" data-i18n="login.emailOptional">Email (необязательно)</label>
+                <input class="field-input" type="email" id="regEmail" data-i18n-placeholder="login.emailPlaceholder" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <div class="field-group">
+                <label class="field-label" for="regPassword" data-i18n="login.passMin6">Пароль (мин. 6 символов)</label>
+                <input class="field-input" type="password" id="regPassword" data-i18n-placeholder="login.passwordPlaceholder" placeholder="••••••••" autocomplete="new-password">
+            </div>
+            <div class="auth-error" id="regError"></div>
+            <button class="btn-main" id="regBtn" data-i18n="login.createAccount">Создать аккаунт</button>
+        </div>
+    </div>
+
+    <div id="step-level" class="auth-form-inner" style="display:none;">
+        <div class="welcome-msg" id="welcomeMsg"></div>
+        <div class="knowledge-block">
+            <h3 class="knowledge-subtitle" data-i18n="login.levelHint">Это поможет настроить интерфейс под вас</h3>
+            <div class="level-cards">
+                <button class="level-card" id="beginnerBtn">
+                    <div class="level-card-title" data-i18n="login.beginner">Новичок</div>
+                    <div class="level-card-desc" data-i18n="login.beginnerDesc">Простой интерфейс, готовые рекомендации</div>
+                </button>
+                <button class="level-card" id="proBtn">
+                    <div class="level-card-title" data-i18n="login.professional">Профессионал</div>
+                    <div class="level-card-desc" data-i18n="login.proDesc">Полные метрики, матрицы, алгоритмы</div>
+                </button>
+            </div>
+            <div id="bootstrapStatus" class="bootstrap-status" style="display:none;"></div>
+        </div>
+        <button id="switchAccountBtn" class="switch-account-btn" data-i18n="login.switchAccount">← Выйти / сменить аккаунт</button>
+    </div>
+</div>
+
+<script src="js/translations.js"></script>
+<script src="js/i18n-sync.js"></script>
+<script src="js/theme.js"></script>
+<script src="js/appState.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/login.js"></script>
+<script>
+// Табы вход/регистрация
+document.querySelectorAll('.auth-tab').forEach(function(tab) {
+    tab.addEventListener('click', function() {
+        document.querySelectorAll('.auth-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.auth-section').forEach(s => s.classList.remove('active'));
+        tab.classList.add('active');
+        var target = document.getElementById('tab-' + tab.dataset.tab);
+        if (target) target.classList.add('active');
+    });
+});
+// Enter → submit
+document.getElementById('loginPassword')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('loginBtn')?.click();
+});
+document.getElementById('regPassword')?.addEventListener('keydown', e => {
+    if (e.key === 'Enter') document.getElementById('regBtn')?.click();
+});
+</script>
+</body>
+</html>
