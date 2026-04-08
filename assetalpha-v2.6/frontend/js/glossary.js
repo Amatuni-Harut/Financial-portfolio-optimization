@@ -462,7 +462,43 @@ function buildTabs() {
         updateCount();
     });
 }
+// Функция для отрисовки карточек
+function initGlossary() {
+    const grid = document.getElementById('glossaryGrid');
+    const lang = localStorage.getItem('aa_lang') || 'hy'; // Получаем текущий язык
 
+    if (!grid) return;
+
+    grid.innerHTML = ''; // Очищаем контейнер
+
+    GLOSSARY_TERMS.forEach(term => {
+        const card = document.createElement('div');
+        card.className = 'glossary-card animate-in';
+        
+        // Выбираем перевод в зависимости от языка
+        const title = term[lang] || term.ru;
+        const desc = term[`simple_${lang}`] || term.simple;
+
+        card.innerHTML = `
+            <div class="term-title">${title}</div>
+            <div class="term-desc">${desc}</div>
+            <div class="term-footer">
+                <span class="term-category">${term.category}</span>
+            </div>
+        `;
+        
+        // Добавляем клик для открытия модального окна (которое уже есть в вашем коде)
+        card.onclick = () => showTermModal(term); 
+        
+        grid.appendChild(card);
+    });
+}
+
+// Запуск при загрузке страницы
+document.addEventListener('DOMContentLoaded', initGlossary);
+
+// Также перерисовываем, если пользователь сменил язык
+document.addEventListener('aa:languageChanged', initGlossary);
 
 // ══════════════════════════════════════════════════════════════════════
 // RENDER

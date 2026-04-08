@@ -181,7 +181,7 @@
                 <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
                     <div>
                         <h1 style="font-size:24px;font-weight:700;margin:0 0 6px;">ℹ️ <span data-i18n="about.title">О проекте</span></h1>
-                        <p style="font-size:14px;color:var(--text-muted);margin:0;" data-i18n="about.headingDesc">AssetAlpha — аналитическая платформа для оптимизации инвестиционных портфелей</p>
+                        <p style="font-size:14px;color:var(--text-muted);margin:0;" data-i18n="about.headingDesc">Передовая аналитическая платформа для интеллектуальной оптимизации инвестиционных портфелей</p>
                     </div>
                     <span class="version-badge" id="versionBadge">⏳ версия...</span>
                 </div>
@@ -192,11 +192,60 @@
                 <div class="about-section">
                     <div class="about-section-title">🎯 <span data-i18n="about.whatTitle">Что такое AssetAlpha</span></div>
                     <p class="about-text" data-i18n-html="about.whatIsDesc1">
-                        <strong>AssetAlpha</strong> — аналитическая платформа для оптимизации инвестиционных портфелей, разработанная в рамках курсовой работы студентами 3-го курса факультета прикладной математики и информатики Политехнического университета.
+                        <strong>AssetAlpha</strong> — передовая аналитическая платформа для интеллектуальной оптимизации инвестиционных портфелей. Проект разработан студентами 3-го курса факультета прикладной математики и информатики Политехнического университета в рамках курсовой работы.
                     </p>
                     <p class="about-text" data-i18n-html="about.whatIsDesc2">
-                        Проект представляет собой синтез современной финансовой математики и высокопроизводительных веб-технологий, предоставляя пользователям инструменты <strong>профессионального уровня</strong> для управления капиталом.
+                        Платформа представляет собой синергию современной портфельной теории (MPT) и высокопроизводительных веб-технологий, предоставляя инвесторам <strong>математически обоснованные инструменты</strong> для управления капиталом. Наша главная цель — позволить пользователям перейти от интуитивного инвестирования к научно обоснованному формированию портфеля, где каждое решение базируется на строгих вычислениях риска и ожидаемой доходности.
                     </p>
+                </div>
+            </div>
+
+            <!-- Инвестиционные стратегии -->
+            <div class="card animate-in" style="animation-delay:.07s;">
+                <div class="about-section">
+                    <div class="about-section-title">📊 Инвестиционные стратегии</div>
+                    <p class="about-text">Архитектура AssetAlpha позволяет моделировать портфели, адаптированные под любую степень толерантности к риску. Платформа поддерживает три основные парадигмы:</p>
+                    <div class="algo-grid">
+                        <div class="algo-card">
+                            <div class="algo-name">🔴 Агрессивный портфель</div>
+                            <div class="algo-desc">Нацелен на максимальную доходность, что неизбежно сопряжено с высоким риском. Алгоритмы помогают отобрать высоковолатильные акции инновационных компаний, требующие активного управления и мониторинга.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">🟢 Консервативный портфель</div>
+                            <div class="algo-desc">Ориентирован на инвесторов, избегающих риска. Главная цель — сохранение капитала за счёт государственных облигаций и надёжных акций «голубых фишек» с долгой и успешной историей.</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name">🟡 Сбалансированный портфель</div>
+                            <div class="algo-desc">«Золотая середина» — приемлемая доходность при контролируемом риске за счёт глубокой и эффективной диверсификации активов из разных классов и секторов.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Классы активов -->
+            <div class="card animate-in" style="animation-delay:.075s;">
+                <div class="about-section">
+                    <div class="about-section-title">🏦 Поддерживаемые классы активов</div>
+                    <p class="about-text">Моделирование эффективного портфеля напрямую зависит от правильного подбора инструментов. База данных AssetAlpha обрабатывает следующие классы активов:</p>
+                    <div style="display:flex;flex-direction:column;gap:0;">
+                        <div class="source-row"><span class="source-name">📈 Акции и облигации</span><span class="source-desc">Базовые ценные бумаги — доход через дивиденды и рост стоимости; облигации как «защитная подушка», снижающая общую дисперсию портфеля</span></div>
+                        <div class="source-row"><span class="source-name">💱 Forex</span><span class="source-desc">Инструменты для хеджирования рисков обесценивания внутреннего рынка и заработка на колебаниях курсов</span></div>
+                        <div class="source-row"><span class="source-name">₿ Криптоактивы</span><span class="source-desc">Децентрализованные цифровые активы с низкой корреляцией к традиционным рынкам — при правильном математическом подходе увеличивают общую эффективность</span></div>
+                        <div class="source-row"><span class="source-name">📋 Деривативы</span><span class="source-desc">Платформа учитывает логику фьючерсных, форвардных и опционных контрактов для продвинутого хеджирования</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управление рисками -->
+            <div class="card animate-in" style="animation-delay:.09s;">
+                <div class="about-section">
+                    <div class="about-section-title">🛡️ Управление рисками и научная диверсификация</div>
+                    <p class="about-text">В отличие от простой покупки множества разных акций, AssetAlpha реализует принцип <strong>научной диверсификации</strong>. Общий риск не равен сумме рисков отдельных активов — он зависит от их взаимодействия.</p>
+                    <div style="display:flex;flex-direction:column;gap:0;">
+                        <div class="source-row"><span class="source-name">Ковариация и корреляция</span><span class="source-desc">Алгоритм вычисляет, как цены активов движутся относительно друг друга. Идеальный сценарий — активы с отрицательной корреляцией (−1), когда падение одного компенсируется ростом другого</span></div>
+                        <div class="source-row"><span class="source-name">Систематический риск</span><span class="source-desc">Рыночные кризисы и инфляция — устранить нельзя, но можно корректно оценить через бета-коэффициент (β) и модель CAPM</span></div>
+                        <div class="source-row"><span class="source-name">Несистематический риск</span><span class="source-desc">Специфические проблемы отдельной компании — алгоритмы AssetAlpha способны свести его практически к нулю за счёт правильной диверсификации</span></div>
+                    </div>
                 </div>
             </div>
 
@@ -204,7 +253,7 @@
             <div class="card animate-in" style="animation-delay:.08s;">
                 <div class="about-section">
                     <div class="about-section-title" data-i18n="about.team">👥 Команда разработчиков</div>
-                    <p class="about-text" style="margin-bottom:16px;" data-i18n="about.teamDesc">Проект реализован командой из двух человек, где каждый сфокусировался на ключевых аспектах системы:</p>
+                    <p class="about-text" style="margin-bottom:16px;" data-i18n="about.teamDesc">Проект создан профильными специалистами, разделившими ответственность за ключевые узлы архитектуры:</p>
                     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">
                         <div style="background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;">
                             <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
@@ -214,7 +263,7 @@
                                     <div style="font-size:11px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.05em;" data-i18n="about.karapetRole">Frontend · Алгоритмы</div>
                                 </div>
                             </div>
-                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.karapetDesc">Архитектор математической модели и разработчик пользовательского интерфейса. Проектирование логики финансовых расчётов, разработка алгоритмов оптимизации и создание интерактивного Frontend-апплета.</p>
+                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.karapetDesc">Архитектор теоретической модели и разработчик пользовательского интерфейса. Отвечает за трансляцию сложных формул оптимизации, ковариационных матриц и метрик риска в эффективные программные алгоритмы, а также за создание интуитивно понятного интерактивного UI/UX.</p>
                         </div>
                         <div style="background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;">
                             <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
@@ -224,7 +273,7 @@
                                     <div style="font-size:11px;color:#c8a84b;font-weight:600;text-transform:uppercase;letter-spacing:.05em;" data-i18n="about.arutiunRole">Backend · Архитектура</div>
                                 </div>
                             </div>
-                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.arutiunDesc">Системный архитектор и разработчик серверной части. Спроектировал масштабируемую архитектуру Backend, структуру базы данных и систему интеграции с источниками рыночных данных.</p>
+                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.arutiunDesc">Разработчик серверной логики и вычислительных алгоритмов оптимизации. Спроектировал масштабируемую архитектуру баз данных, внедрил модули интеграции с мировыми биржами для агрегации исторических данных и настроил конвейеры для обработки временных рядов котировок активов.</p>
                         </div>
                     </div>
                 </div>
@@ -234,22 +283,22 @@
             <div class="card animate-in" style="animation-delay:.1s;">
                 <div class="about-section">
                     <div class="about-section-title" data-i18n="about.mathTitle">⚙️ Математическая модель и алгоритмы</div>
-                    <p class="about-text" data-i18n="about.mathDesc">В основе AssetAlpha лежат классические и современные методы количественного анализа:</p>
+                    <p class="about-text" data-i18n="about.mathDesc">Сердце AssetAlpha — мощный вычислительный аппарат, базирующийся на постулатах Гарри Марковица и современной финансовой математике:</p>
                     <div class="algo-grid">
                         <div class="algo-card">
-                            <div class="algo-name" data-i18n="about.markovitzName">Модель Марковица</div>
-                            <div class="algo-formula">max (μᵀw − rf) / √(wᵀΣw)</div>
-                            <div class="algo-desc" data-i18n="about.markovitzDesc">Основной алгоритм поиска оптимальных весов активов. Рассчитывает ожидаемую доходность и матрицу ковариации на основе исторических данных, минимизируя волатильность или максимизируя Sharpe Ratio.</div>
+                            <div class="algo-name" data-i18n="about.markovitzName">Правило E-V и Эффективная граница</div>
+                            <div class="algo-formula">min σ²p = Σᵢ Σⱼ Xᵢ Xⱼ σᵢⱼ</div>
+                            <div class="algo-desc" data-i18n="about.markovitzDesc">Система решает задачу квадратичного программирования по поиску идеальных весовых долей активов. Применяется метод множителей Лагранжа. Инвестор рассматривает ожидаемую доходность E как полезность, а дисперсию V — как негативный фактор.</div>
                         </div>
                         <div class="algo-card">
                             <div class="algo-name" data-i18n="about.mcName">Метод Монте-Карло</div>
                             <div class="algo-formula">w ~ Dirichlet,  N = 10 000</div>
-                            <div class="algo-desc" data-i18n="about.mcDesc">Симуляция 10 000 итераций для оценки распределения рисков и моделирования возможных сценариев. Визуализирует «облако» случайных портфелей и находит эффективные комбинации, пропускаемые градиентными методами.</div>
+                            <div class="algo-desc" data-i18n="about.mcDesc">Симуляция 10 000 итераций для оценки распределения вероятностей и визуализации «облака» возможных портфелей. Помогает выявить неявные оптимальные комбинации, которые пропускают аналитические градиентные методы.</div>
                         </div>
                         <div class="algo-card">
-                            <div class="algo-name" data-i18n="about.metricsName">Ключевые метрики</div>
-                            <div class="algo-formula">S = (Rp − rf) / σp</div>
-                            <div class="algo-desc" data-i18n="about.metricsDesc">Автоматический расчёт волатильности (σ), ожидаемой годовой доходности, коэффициента Шарпа и коэффициента Сортино — профессиональный анализ эффективности инвестиций.</div>
+                            <div class="algo-name" data-i18n="about.metricsName">Функция полезности и ключевые метрики</div>
+                            <div class="algo-formula">max U = Ep − ½·A·σ²p</div>
+                            <div class="algo-desc" data-i18n="about.metricsDesc">Платформа учитывает индивидуальный коэффициент неприятия риска A. Автоматически рассчитываются Sharpe Ratio, Sortino Ratio, коэффициент Трейнора, Альфа Дженсена и Информационный коэффициент.</div>
                         </div>
                     </div>
                 </div>
