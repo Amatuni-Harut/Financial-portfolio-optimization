@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="hy" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="alternate icon" type="image/x-icon" href="/favicon.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>О проекте — AssetAlpha</title>
+    <script>(function(){document.documentElement.setAttribute('data-theme',localStorage.getItem('theme')||'dark');})()</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500;600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    
+    <style>
+    .about-section { margin-bottom: 32px; }
+    .about-section:last-child { margin-bottom: 0; }
+    .about-section-title {
+        font-size: 16px; font-weight: 700;
+        color: var(--accent);
+        margin-bottom: 14px;
+        display: flex; align-items: center; gap: 8px;
+    }
+    .about-text {
+        font-size: 14px; color: var(--text-muted);
+        line-height: 1.75; margin: 0 0 10px;
+    }
+    .about-text strong { color: var(--text-primary); }
+
+    /* Algorithm cards */
+    .algo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+    }
+    .algo-card {
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        padding: 14px 16px;
+        transition: border-color .18s;
+    }
+    .algo-card:hover { border-color: var(--accent); }
+    .algo-name { font-size: 14px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+    .algo-formula {
+        font-family: 'Courier New', monospace;
+        font-size: 12px; color: #e2c97e;
+        background: rgba(0,0,0,0.25);
+        border-radius: 6px; padding: 6px 10px;
+        margin: 6px 0; white-space: pre-wrap;
+    }
+    .algo-desc { font-size: 12px; color: var(--text-muted); line-height: 1.55; }
+
+    /* Tech stack */
+    .stack-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 10px;
+    }
+    .stack-card {
+        display: flex; align-items: center; gap: 12px;
+        background: var(--bg-card);
+        border: 1.5px solid var(--border);
+        border-radius: 10px; padding: 12px 14px;
+    }
+    .stack-icon { font-size: 22px; }
+    .stack-name { font-size: 14px; font-weight: 700; color: var(--text-primary); }
+    .stack-role { font-size: 11px; color: var(--text-muted); }
+
+    /* Version badge */
+    .version-badge {
+        display: inline-flex; align-items: center; gap: 8px;
+        background: rgba(161,163,100,0.15);
+        border: 1px solid rgba(161,163,100,0.3);
+        border-radius: 8px; padding: 6px 14px;
+        font-size: 13px; font-weight: 700;
+        color: var(--accent);
+    }
+
+    /* Data sources */
+    .source-row {
+        display: flex; align-items: center; gap: 12px;
+        padding: 10px 0; border-bottom: 1px solid var(--border);
+        font-size: 13px;
+    }
+    .source-row:last-child { border-bottom: none; }
+    .source-name { font-weight: 700; color: var(--text-primary); min-width: 120px; }
+    .source-desc { color: var(--text-muted); }
+    </style>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Открыть меню">
+    <div class="hamburger"><span></span><span></span><span></span></div>
+</button>
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<div class="dashboard">
+    <aside class="sidebar" id="sidebar">
+        <div class="logo">
+            <div class="logo-icon">AA</div>
+            <span class="logo-text">AssetAlpha</span>
+        </div>
+        <nav class="nav-section">
+            <div class="nav-label" data-i18n="nav.main">Գլխավոր</div>
+            <a href="index.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                <span data-i18n="nav.portfolio">Պորտֆել</span>
+            </a>
+            <a href="markets.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                <span data-i18n="nav.screener">Շուկայի սկրիներ</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                </svg>
+                <span data-i18n="nav.history">Պատմություն</span>
+            </a>
+        </nav>
+        <nav class="nav-section">
+            <div class="nav-label" data-i18n="nav.reference">Տեղեկատու</div>
+            <a href="glossary.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 19.5A2.5 2.5 0 016.5 17H20"/>
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/>
+                </svg>
+                <span data-i18n="nav.glossary">Բառարան</span>
+            </a>
+            <a href="about.html" class="nav-item active">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span data-i18n="nav.about">Ծրագրի մասին</span>
+            </a>
+        </nav>
+        <nav class="nav-section">
+            <div class="nav-label" data-i18n="nav.account">Հաշիվ</div>
+            <a href="settings.html" class="nav-item">
+                <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06A1.65 1.65 0 004.6 9a1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9"/>
+                </svg>
+                <span data-i18n="nav.settings">Կարգավորումներ</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="theme-toggle">
+                <div class="theme-toggle-label">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="5"/>
+                        <line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/>
+                    </svg>
+                    <span data-i18n="nav.theme">Թեմա</span>
+                </div>
+                <div class="theme-switch" id="themeSwitch"></div>
+            </div>
+            <button class="logout-btn" onclick="window.location.href='login.html'">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                    <polyline points="16 17 21 12 16 7"/>
+                    <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span data-i18n="nav.logout">Դուրս գալ</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <div class="container">
+
+            <!-- Header -->
+            <div class="card animate-in">
+                <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+                    <div>
+                        <h1 style="font-size:24px;font-weight:700;margin:0 0 6px;">ℹ️ <span data-i18n="about.title">Ծրագրի մասին</span></h1>
+                        <p style="font-size:14px;color:var(--text-muted);margin:0;" data-i18n="about.headingDesc">Ներդրումային պորտֆելների ինտելեկտուալ օպտիմալացման հարթակ</p>
+                    </div>
+                    <span class="version-badge" id="versionBadge">⏳ версия...</span>
+                </div>
+            </div>
+
+            <!-- О проекте -->
+            <div class="card animate-in" style="animation-delay:.05s;">
+                <div class="about-section">
+                    <div class="about-section-title">🎯 <span data-i18n="about.whatTitle">Ի՞նչ է AssetAlpha-ն</span></div>
+                    <p class="about-text" data-i18n-html="about.whatIsDesc1">
+                        <strong>AssetAlpha</strong> — Առաջադեմ վերլուծական հարթակ՝ ներդրումային պորտֆելները ինտելեկտուալ կերպով օպտիմալացնելու համար: Նախագիծը մշակվել է Պոլիտեխնիկական համալսարանի կիրառական մաթեմատիկայի և հաշվողական գիտությունների ֆակուլտետի երրորդ կուրսի ուսանողների կողմից՝ որպես իրենց կուրսային աշխատանքի մաս:
+                    </p>
+                    <p class="about-text" data-i18n-html="about.whatIsDesc2">
+                        Հարթակը ներկայացնում է ժամանակակից պորտֆելի տեսության (MPT) և բարձր արդյունավետության վեբ տեխնոլոգիաների համադրությունը՝ ներդրողներին տրամադրելով <strong>մաթեմատիկական հիմքով գործիքներ</strong> կապիտալի կառավարման համար: Մեր հիմնական նպատակն է հնարավորություն տալ օգտատերերին անցնել ինտուիտիվ ներդրումներից գիտականորեն հիմնավորված պորտֆելի կառուցման, որտեղ յուրաքանչյուր որոշում հիմնված է ռիսկի և սպասվող եկամտաբերության խիստ հաշվարկների վրա:
+                    </p>
+                </div>
+            </div>
+
+            <!-- Инвестиционные стратегии -->
+            <!-- Инвестиционные стратегии -->
+            <div class="card animate-in" style="animation-delay:.07s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.strategiesTitle">📊 Investment Strategies</div>
+                    <p class="about-text" data-i18n="about.strategiesDesc"></p>
+                    <div class="algo-grid">
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.aggressiveName">🔴 Aggressive Portfolio</div>
+                            <div class="algo-desc" data-i18n="about.aggressiveDesc"></div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.conservativeName">🟢 Conservative Portfolio</div>
+                            <div class="algo-desc" data-i18n="about.conservativeDesc"></div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.balancedName">🟡 Balanced Portfolio</div>
+                            <div class="algo-desc" data-i18n="about.balancedDesc"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Классы активов -->
+            <div class="card animate-in" style="animation-delay:.075s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.assetsTitle">🏦 Supported Asset Classes</div>
+                    <p class="about-text" data-i18n="about.assetsDesc"></p>
+                    <div style="display:flex;flex-direction:column;gap:0;">
+                        <div class="source-row"><span class="source-name" data-i18n="about.stocksBondsName">📈 Stocks &amp; Bonds</span><span class="source-desc" data-i18n="about.stocksBondsDesc"></span></div>
+                        <div class="source-row"><span class="source-name" data-i18n="about.forexName">💱 Forex</span><span class="source-desc" data-i18n="about.forexDesc"></span></div>
+                        <div class="source-row"><span class="source-name" data-i18n="about.cryptoName">₿ Crypto Assets</span><span class="source-desc" data-i18n="about.cryptoDesc"></span></div>
+                        <div class="source-row"><span class="source-name" data-i18n="about.derivativesName">📋 Derivatives</span><span class="source-desc" data-i18n="about.derivativesDesc"></span></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Управление рисками -->
+            <div class="card animate-in" style="animation-delay:.09s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.riskTitle">🛡️ Risk Management</div>
+                    <p class="about-text" data-i18n-html="about.riskDesc"></p>
+                    <div style="display:flex;flex-direction:column;gap:0;">
+                        <div class="source-row"><span class="source-name" data-i18n="about.covCorrName">Covariance &amp; Correlation</span><span class="source-desc" data-i18n="about.covCorrDesc"></span></div>
+                        <div class="source-row"><span class="source-name" data-i18n="about.systematicName">Systematic Risk</span><span class="source-desc" data-i18n="about.systematicDesc"></span></div>
+                        <div class="source-row"><span class="source-name" data-i18n="about.unsystematicName">Unsystematic Risk</span><span class="source-desc" data-i18n="about.unsystematicDesc"></span></div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- Команда -->
+            <div class="card animate-in" style="animation-delay:.08s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.team">👥 Մշակողների թիմ</div>
+                    <p class="about-text" style="margin-bottom:16px;" data-i18n="about.teamDesc">Նախագիծը ստեղծվել է մասնագիտացված մասնագետների կողմից, ովքեր կիսել են հիմնական ճարտարապետական ​​բաղադրիչների պատասխանատվությունը՝</p>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;">
+                        <div style="background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;">
+                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:rgba(161,163,100,0.2);border:1.5px solid rgba(161,163,100,0.4);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:var(--accent);flex-shrink:0;">К</div>
+                                <div>
+                                    <div style="font-size:15px;font-weight:700;color:var(--text-primary);" data-i18n="about.karapetName">Կարապետ</div>
+                                    <div style="font-size:11px;color:var(--accent);font-weight:600;text-transform:uppercase;letter-spacing:.05em;" data-i18n="about.karapetRole">Frontend · Ալգորիթմներ</div>
+                                </div>
+                            </div>
+                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.karapetDesc">Տեսական մոդելի ճարտարապետ և օգտագործողի ինտերֆեյսի մշակող։ Պատասխանատու է բարդ օպտիմալացման բանաձևերի, կովարիացիոն մատրիցների և ռիսկի չափանիշների արդյունավետ ծրագրային ալգորիթմների վերածման, ինչպես նաև ինտուիտիվ, ինտերակտիվ UI/UX ստեղծելու համար։</p>
+                        </div>
+                        <div style="background:var(--bg-card);border:1.5px solid var(--border);border-radius:14px;padding:18px 20px;">
+                            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+                                <div style="width:40px;height:40px;border-radius:50%;background:rgba(200,168,75,0.15);border:1.5px solid rgba(200,168,75,0.35);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#c8a84b;flex-shrink:0;">А</div>
+                                <div>
+                                    <div style="font-size:15px;font-weight:700;color:var(--text-primary);" data-i18n="about.arutiunName">Հարություն</div>
+                                    <div style="font-size:11px;color:#c8a84b;font-weight:600;text-transform:uppercase;letter-spacing:.05em;" data-i18n="about.arutiunRole">Backend · Ճարտարապետություն</div>
+                                </div>
+                            </div>
+                            <p style="font-size:13px;color:var(--text-muted);line-height:1.65;margin:0;" data-i18n="about.arutiunDesc">Սերվերի տրամաբանության և հաշվողական օպտիմալացման ալգորիթմների մշակող։ Մշակել եմ մասշտաբային տվյալների բազայի ճարտարապետություն, ներդրել եմ ինտեգրացիոն մոդուլներ պատմական տվյալների համախմբման գլոբալ փոխանակումներով և կարգավորել եմ ակտիվների գնանշումների ժամանակային շարքերի մշակման խողովակաշարեր։</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Математическая модель -->
+            <div class="card animate-in" style="animation-delay:.1s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.mathTitle">⚙️ Մաթեմատիկական մոդել և ալգորիթմներ</div>
+                    <p class="about-text" data-i18n="about.mathDesc">AssetAlpha-ի սիրտը հզոր հաշվողական շարժիչ է, որը հիմնված է Հարրի Մարկովիցի և ժամանակակից ֆինանսական մաթեմատիկայի դրույթների վրա.</p>
+                    <div class="algo-grid">
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.markovitzName">E-V կանոնը և արդյունավետ սահմանը</div>
+                            <div class="algo-formula">min σ²p = Σᵢ Σⱼ Xᵢ Xⱼ σᵢⱼ</div>
+                            <div class="algo-desc" data-i18n="about.markovitzDesc">Համակարգը լուծում է քառակուսային ծրագրավորման խնդիր՝ ակտիվների իդեալական կշռումները գտնելու համար։ Օգտագործվում է Լագրանժի բազմապատկիչի մեթոդը։ Ներդրողը ակնկալվող եկամտաբերությունը E-ն դիտարկում է որպես օգտակարություն, իսկ դիսպերսիան V-ն՝ որպես անօգուտություն։</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.mcName">Մոնտե Կառլոյի մեթոդ</div>
+                            <div class="algo-formula">w ~ Dirichlet,  N = 10 000</div>
+                            <div class="algo-desc" data-i18n="about.mcDesc">10,000 իտերացիոն սիմուլյացիա՝ հավանականության բաշխումները գնահատելու և հնարավոր պորտֆելների «ամպը» պատկերացնելու համար: Սա օգնում է բացահայտել անուղղակի օպտիմալ համակցությունները, որոնք բաց են թողնվում վերլուծական գրադիենտային մեթոդների կողմից:</div>
+                        </div>
+                        <div class="algo-card">
+                            <div class="algo-name" data-i18n="about.metricsName">Օգտակարության ֆունկցիա և հիմնական չափանիշներ</div>
+                            <div class="algo-formula">max U = Ep − ½·A·σ²p</div>
+                            <div class="algo-desc" data-i18n="about.metricsDesc">Հարթակը հաշվի է առնում անհատական ​​ռիսկից խուսափելու գործակից A-ն: Շարփի գործակիցը, Սորտինոյի գործակիցը, Թրեյնորի գործակիցը, Ջենսենի Ալֆան և տեղեկատվության գործակիցը հաշվարկվում են ավտոմատ կերպով:</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Технологический стек -->
+            <div class="card animate-in" style="animation-delay:.15s;">
+                <div class="about-section">
+                    <div class="about-section-title" data-i18n="about.stackTitle">🛠 Տեխնոլոգիական կուտակ</div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;">
+
+                        <div>
+                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(161,163,100,0.2);"><span data-i18n="about.stackBackend">Backend</span></div>
+                            <div class="stack-grid" style="gap:8px;">
+                                <div class="stack-card"><span class="stack-icon">⚡</span><div><div class="stack-name">FastAPI</div><div class="stack-role" data-i18n="about.fastapiRole">Async API framework</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">🔬</span><div><div class="stack-name">SciPy / NumPy</div><div class="stack-role" data-i18n="about.sciStack">Մաթեմատիկական օպտիմալացում</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">🐼</span><div><div class="stack-name">Pandas</div><div class="stack-role" data-i18n="about.tsStack">Ժամանակային շարքերի մշակում</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">📈</span><div><div class="stack-name">yfinance</div><div class="stack-role" data-i18n="about.yfinanceRole">Quotes from world exchanges</div></div></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(161,163,100,0.2);"><span data-i18n="about.stackDb">Database & DevOps</span></div>
+                            <div class="stack-grid" style="gap:8px;">
+                                <div class="stack-card"><span class="stack-icon">🐘</span><div><div class="stack-name">PostgreSQL</div><div class="stack-role" data-i18n="about.postgresRole">Optimization history</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">🗄</span><div><div class="stack-name">SQLAlchemy / Alembic</div><div class="stack-role" data-i18n="about.sqlalchemyRole">ORM and schema migrations</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">🐋</span><div><div class="stack-name">Docker</div><div class="stack-role" data-i18n="about.dockerRole">Containerization</div></div></div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--accent);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid rgba(161,163,100,0.2);"><span data-i18n="about.stackFrontend">Frontend</span></div>
+                            <div class="stack-grid" style="gap:8px;">
+                                <div class="stack-card"><span class="stack-icon">🌐</span><div><div class="stack-name">HTML5 / CSS3 / JS</div><div class="stack-role" data-i18n="about.htmlRole">No unnecessary dependencies</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">📊</span><div><div class="stack-name">Chart.js</div><div class="stack-role" data-i18n="about.chartjsRole">Interactive charts</div></div></div>
+                                <div class="stack-card"><span class="stack-icon">🌍</span><div><div class="stack-name">i18n RU / EN / HY</div><div class="stack-role" data-i18n="about.i18nStack">Բազմալեզու ինտերֆեյս</div></div></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</div>
+
+<script src="js/translations.js"></script>
+<script src="js/appState.js"></script>
+<script src="js/api.js"></script>
+<script src="js/ui.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', async () => {
+    // Загружаем версию с бэкенда
+    try {
+        const r = await fetch('/api/health');
+        const d = await r.json();
+        const el = document.getElementById('versionBadge');
+        if (el && d.version) el.textContent = `v${d.version}`;
+    } catch(e) {
+        const el = document.getElementById('versionBadge');
+        if (el) el.textContent = 'v2.0.0';
+    }
+});
+</script>
+    <script src="js/glossary.js"></script>
+    <script src="js/termTooltip.js"></script>
+</body>
+</html>
